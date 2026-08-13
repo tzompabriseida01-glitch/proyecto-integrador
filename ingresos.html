@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Control de Ingresos | SmartFinance UPTx</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body style="
+background:linear-gradient(135deg,#dff6ff,#f9e7ff);
+font-family:Arial;
+margin:40px;">
+
+
+<center>
+
+
+<div style="
+background:white;
+width:90%;
+padding:40px;
+border-radius:30px;
+box-shadow:0px 0px 25px gray;">
+
+
+
+<h1 style="
+color:#154360;
+font-size:45px;">
+
+Control de Ingresos
+
+</h1>
+
+
+
+<h2 style="color:#2874A6;">
+
+SmartFinance UPTx
+
+</h2>
+
+
+
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png"
+width="170">
+
+
+
+<p style="
+font-size:18px;
+width:80%;
+text-align:justify;">
+
+Registra todas las entradas de dinero que recibes durante el mes para
+conocer tu presupuesto disponible y organizar mejor tus recursos.
+
+</p>
+
+
+
+<hr width="90%">
+
+
+
+<div style="
+background:#D5F5E3;
+padding:25px;
+border-radius:25px;
+width:80%;">
+
+
+<h2 style="color:#154360;">
+
+Registro de ingresos
+
+</h2>
+
+
+
+<table cellpadding="15" width="90%">
+
+
+<tr>
+
+<td>Trabajo</td>
+
+<td>
+<input id="trabajo" type="number" placeholder="$0.00">
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Beca</td>
+
+<td>
+<input id="beca" type="number" placeholder="$0.00">
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Apoyo familiar</td>
+
+<td>
+<input id="apoyo" type="number" placeholder="$0.00">
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>Otros ingresos</td>
+
+<td>
+<input id="otros" type="number" placeholder="$0.00">
+</td>
+
+</tr>
+
+
+
+<tr bgcolor="#D6EAF8">
+
+<td>
+
+<b>Total de ingresos</b>
+
+</td>
+
+
+<td>
+
+<h3 id="totalIngresos">
+$0.00
+</h3>
+
+</td>
+
+
+</tr>
+
+
+</table>
+
+
+<br>
+
+
+<button onclick="calcularIngresos()" style="
+width:220px;
+height:55px;
+background:#58D68D;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+Calcular total
+
+</button>
+
+
+<button onclick="limpiarDatos()" style="
+width:220px;
+height:55px;
+background:#E74C3C;
+color:white;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+Limpiar datos
+
+</button>
+
+
+</div>
+
+
+
+
+<br><br>
+
+
+
+
+<div style="
+background:#D6EAF8;
+padding:25px;
+border-radius:25px;
+width:80%;">
+
+
+<h2>
+
+Resumen mensual
+
+</h2>
+
+
+
+<table border="1" width="90%" cellpadding="12">
+
+
+<tr bgcolor="#AED6F1">
+
+<th>
+
+Concepto
+
+</th>
+
+<th>
+
+Cantidad
+
+</th>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+Ingreso principal
+</td>
+
+<td id="principal">
+$0.00
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+Ingresos extras
+</td>
+
+<td id="extras">
+$0.00
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+Total disponible
+</td>
+
+<td id="disponible">
+$0.00
+</td>
+
+</tr>
+
+
+
+</table>
+
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- GRÁFICAS -->
+<!-- ========================= -->
+
+<div id="contenedorGraficas" style="
+display:none;
+margin-top:35px;
+width:85%;">
+
+
+<h2 style="
+color:#154360;
+font-size:30px;">
+
+Resultados gráficos
+
+</h2>
+
+
+<p style="
+font-size:17px;
+color:#555;">
+
+Visualiza de forma sencilla de dónde provienen tus ingresos mensuales.
+
+</p>
+
+
+
+<!-- GRÁFICA DE DONA -->
+
+<div style="
+background:#F8F9F9;
+padding:25px;
+border-radius:25px;
+margin-bottom:30px;
+box-shadow:0px 5px 15px #D5D8DC;">
+
+<h3 style="color:#2874A6;">
+
+Distribución de ingresos
+
+</h3>
+
+
+<div style="
+width:100%;
+max-width:600px;
+margin:auto;">
+
+<canvas id="graficaIngresos"></canvas>
+
+</div>
+
+</div>
+
+
+
+<!-- GRÁFICA DE BARRAS -->
+
+<div style="
+background:#F8F9F9;
+padding:25px;
+border-radius:25px;
+box-shadow:0px 5px 15px #D5D8DC;">
+
+<h3 style="color:#2874A6;">
+
+Ingreso principal vs. ingresos extras
+
+</h3>
+
+
+<div style="
+width:100%;
+max-width:700px;
+margin:auto;">
+
+<canvas id="graficaComparacion"></canvas>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+<br><br>
+
+
+
+
+<div style="
+background:#FCF3CF;
+padding:25px;
+border-radius:25px;
+width:80%;">
+
+
+<h2>
+
+Consejo financiero
+
+</h2>
+
+
+<p style="font-size:18px;text-align:justify;">
+
+Conocer tus ingresos permite crear un presupuesto,
+controlar tus gastos y tomar mejores decisiones financieras.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<br><br>
+
+
+
+
+<a href="gastos.html">
+
+<button style="
+width:230px;
+height:60px;
+background:#58D68D;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+Continuar a gastos
+
+</button>
+
+</a>
+
+
+
+<a href="index.html">
+
+<button style="
+width:230px;
+height:60px;
+background:#5DADE2;
+color:white;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+Inicio
+
+</button>
+
+</a>
+
+
+
+
+
+
+<hr width="90%">
+
+
+<h3>
+
+SMARTFINANCE UPTx
+
+</h3>
+
+
+<h4>
+
+Sistema de Control de Gastos Personales
+
+<br>
+
+Ingeniería Financiera
+
+<br>
+
+Universidad Politécnica de Tlaxcala
+
+</h4>
+
+
+
+</div>
+
+
+</center>
+
+
+
+<script>
+
+
+// Variables para las gráficas
+
+let graficaIngresos = null;
+
+let graficaComparacion = null;
+
+
+
+function calcularIngresos(){
+
+
+let trabajo =
+Number(document.getElementById("trabajo").value) || 0;
+
+
+let beca =
+Number(document.getElementById("beca").value) || 0;
+
+
+let apoyo =
+Number(document.getElementById("apoyo").value) || 0;
+
+
+let otros =
+Number(document.getElementById("otros").value) || 0;
+
+
+
+let total =
+trabajo + beca + apoyo + otros;
+
+
+let extras =
+beca + apoyo + otros;
+
+
+
+// Mostrar resultados
+
+document.getElementById("totalIngresos").innerHTML =
+"$" + total.toFixed(2);
+
+
+document.getElementById("principal").innerHTML =
+"$" + trabajo.toFixed(2);
+
+
+document.getElementById("extras").innerHTML =
+"$" + extras.toFixed(2);
+
+
+document.getElementById("disponible").innerHTML =
+"$" + total.toFixed(2);
+
+
+
+// Guardar datos para Dashboard
+
+localStorage.setItem("ingresos",total);
+
+
+
+// Mostrar gráficas
+
+document.getElementById("contenedorGraficas").style.display =
+"block";
+
+
+
+// Eliminar gráficas anteriores
+
+if(graficaIngresos){
+
+graficaIngresos.destroy();
+
+}
+
+
+if(graficaComparacion){
+
+graficaComparacion.destroy();
+
+}
+
+
+
+// =============================
+// GRÁFICA DE DONA
+// =============================
+
+let contextoIngresos =
+document.getElementById("graficaIngresos").getContext("2d");
+
+
+graficaIngresos = new Chart(contextoIngresos, {
+
+type:"doughnut",
+
+data:{
+
+labels:[
+
+"Trabajo",
+
+"Beca",
+
+"Apoyo familiar",
+
+"Otros ingresos"
+
+],
+
+datasets:[{
+
+data:[
+
+trabajo,
+beca,
+apoyo,
+otros
+
+],
+
+backgroundColor:[
+
+"#5DADE2",
+"#58D68D",
+"#F5B041",
+"#AF7AC5"
+
+],
+
+borderWidth:3,
+
+borderColor:"#FFFFFF"
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+position:"bottom",
+
+labels:{
+
+font:{
+
+size:14
+
+}
+
+}
+
+},
+
+title:{
+
+display:true,
+
+text:"Origen de tus ingresos",
+
+font:{
+
+size:18
+
+}
+
+}
+
+}
+
+}
+
+});
+
+
+
+// =============================
+// GRÁFICA DE BARRAS
+// =============================
+
+let contextoComparacion =
+document.getElementById("graficaComparacion").getContext("2d");
+
+
+graficaComparacion = new Chart(contextoComparacion, {
+
+type:"bar",
+
+data:{
+
+labels:[
+
+"Ingreso principal",
+
+"Ingresos extras",
+
+"Total disponible"
+
+],
+
+datasets:[{
+
+label:"Cantidad ($)",
+
+data:[
+
+trabajo,
+extras,
+total
+
+],
+
+backgroundColor:[
+
+"#5DADE2",
+"#F5B041",
+"#58D68D"
+
+],
+
+borderRadius:15
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+scales:{
+
+y:{
+
+beginAtZero:true,
+
+ticks:{
+
+callback:function(value){
+
+return "$" + value;
+
+}
+
+}
+
+}
+
+},
+
+plugins:{
+
+legend:{
+
+display:false
+
+},
+
+title:{
+
+display:true,
+
+text:"Comparación de ingresos",
+
+font:{
+
+size:18
+
+}
+
+}
+
+}
+
+}
+
+});
+
+
+}
+
+
+
+
+function limpiarDatos(){
+
+
+// Vaciar campos
+
+document.getElementById("trabajo").value="";
+
+document.getElementById("beca").value="";
+
+document.getElementById("apoyo").value="";
+
+document.getElementById("otros").value="";
+
+
+
+// Reiniciar resultados
+
+document.getElementById("totalIngresos").innerHTML="$0.00";
+
+document.getElementById("principal").innerHTML="$0.00";
+
+document.getElementById("extras").innerHTML="$0.00";
+
+document.getElementById("disponible").innerHTML="$0.00";
+
+
+
+// Ocultar gráficas
+
+document.getElementById("contenedorGraficas").style.display =
+"none";
+
+
+
+// Eliminar gráficas
+
+if(graficaIngresos){
+
+graficaIngresos.destroy();
+
+graficaIngresos=null;
+
+}
+
+
+if(graficaComparacion){
+
+graficaComparacion.destroy();
+
+graficaComparacion=null;
+
+}
+
+
+
+// Borrar almacenamiento
+
+localStorage.removeItem("ingresos");
+
+
+alert("Datos eliminados correctamente");
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>

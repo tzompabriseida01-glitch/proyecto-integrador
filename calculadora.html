@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora Financiera | SmartFinance UPTx</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body style="
+background:linear-gradient(to right,#e8f8f5,#d6eaf8);
+font-family:Arial;
+margin:40px;">
+
+<center>
+
+<div style="
+background:white;
+padding:35px;
+border-radius:25px;
+width:80%;
+box-shadow:0px 0px 20px gray;">
+
+<h1 style="color:#1B4F72;">
+Calculadora Financiera
+</h1>
+
+<h2>
+SmartFinance UPTx
+</h2>
+
+<p>
+Calcula tu presupuesto disponible mediante el registro de ingresos y gastos.
+</p>
+
+<hr width="80%">
+
+<br>
+
+<table cellpadding="15">
+
+<tr>
+
+<td>
+
+<table border="2"
+style="
+border-radius:15px;
+background:#D5F5E3;
+padding:20px;">
+
+<tr>
+
+<th colspan="2">
+
+Ingresos
+
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+
+Ingreso mensual
+
+</td>
+
+<td>
+
+<input id="ingresos"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+</table>
+
+</td>
+
+<td>
+
+<table border="2"
+style="
+background:#FADBD8;
+padding:20px;">
+
+<tr>
+
+<th colspan="2">
+
+Gastos
+
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+
+Gastos mensuales
+
+</td>
+
+<td>
+
+<input id="gastos"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+</table>
+
+</td>
+
+</tr>
+
+</table>
+
+<br><br>
+
+<!-- BOTONES GRANDES -->
+
+<button onclick="calcular()"
+style="
+width:300px;
+height:80px;
+background:#3498DB;
+color:white;
+border:none;
+border-radius:25px;
+font-size:22px;
+cursor:pointer;
+box-shadow:0px 5px 10px gray;">
+
+🧮 Calcular presupuesto
+
+</button>
+
+<button onclick="eliminarDatos()"
+style="
+width:300px;
+height:80px;
+background:#E74C3C;
+color:white;
+border:none;
+border-radius:25px;
+font-size:22px;
+cursor:pointer;
+box-shadow:0px 5px 10px gray;">
+
+🗑 Eliminar datos
+
+</button>
+
+<br><br>
+
+<table border="2"
+width="60%"
+cellpadding="20"
+style="background:#EBDEF0;">
+
+<tr>
+
+<th>
+
+Resultado financiero
+
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+
+<h2 id="resultado">
+
+Tu resultado aparecerá aquí
+
+</h2>
+
+</td>
+
+</tr>
+
+</table>
+
+<br><br>
+
+<table border="2"
+width="70%"
+cellpadding="15">
+
+<tr bgcolor="#AED6F1">
+
+<th colspan="2">
+
+Resumen
+
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+
+Ingresos registrados
+
+</td>
+
+<td id="mostrarIngresos">
+
+$0
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Gastos registrados
+
+</td>
+
+<td id="mostrarGastos">
+
+$0
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Dinero disponible
+
+</td>
+
+<td id="mostrarDisponible">
+
+$0
+
+</td>
+
+</tr>
+
+</table>
+
+<!-- ============================== -->
+
+<!-- GRÁFICAS -->
+
+<!-- ============================== -->
+
+<div id="contenedorGraficas"
+style="
+display:none;
+margin-top:40px;
+width:90%;">
+
+<h2 style="
+color:#1B4F72;
+font-size:30px;">
+
+Resultados gráficos
+
+</h2>
+
+<p style="
+font-size:17px;
+color:#555;">
+
+Visualiza de manera sencilla la relación entre tus ingresos,
+gastos y dinero disponible.
+
+</p>
+
+<!-- GRÁFICA 1 -->
+
+<div style="
+background:#F8F9F9;
+padding:25px;
+border-radius:25px;
+margin-bottom:30px;
+box-shadow:0px 5px 15px #D5D8DC;">
+
+<h3 style="
+color:#2874A6;">
+
+Ingresos vs. Gastos
+
+</h3>
+
+<div style="
+width:100%;
+max-width:700px;
+margin:auto;">
+
+<canvas id="graficaIngresosGastos"></canvas>
+
+</div>
+
+</div>
+
+<!-- GRÁFICA 2 -->
+
+<div style="
+background:#F8F9F9;
+padding:25px;
+border-radius:25px;
+box-shadow:0px 5px 15px #D5D8DC;">
+
+<h3 style="
+color:#2874A6;">
+
+Distribución de tu dinero
+
+</h3>
+
+<div style="
+width:100%;
+max-width:600px;
+margin:auto;">
+
+<canvas id="graficaDistribucion"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<a href="dashboard.html">
+
+<button style="
+width:280px;
+height:75px;
+border-radius:25px;
+background:#58D68D;
+border:none;
+font-size:20px;
+box-shadow:0px 5px 10px gray;
+cursor:pointer;">
+
+📊 Ir al Dashboard
+
+</button>
+
+</a>
+
+<br><br>
+
+<a href="index.html">
+
+<button style="
+width:280px;
+height:75px;
+border-radius:25px;
+background:#AF7AC5;
+color:white;
+border:none;
+font-size:20px;
+box-shadow:0px 5px 10px gray;
+cursor:pointer;">
+
+🏠 Volver al inicio
+
+</button>
+
+</a>
+
+<br><br>
+
+<hr width="80%">
+
+<h3>
+
+SMARTFINANCE UPTx
+
+</h3>
+
+<h4>
+
+Sistema de Control de Gastos Personales
+
+<br>
+
+Ingeniería Financiera
+
+<br>
+
+Universidad Politécnica de Tlaxcala
+
+</h4>
+
+</div>
+
+</center>
+
+<script>
+
+
+// Variables para guardar las gráficas
+
+let graficaIngresosGastos = null;
+
+let graficaDistribucion = null;
+
+
+
+function calcular(){
+
+
+
+let ingresos =
+Number(document.getElementById("ingresos").value) || 0;
+
+
+
+let gastos =
+Number(document.getElementById("gastos").value) || 0;
+
+
+
+let disponible =
+ingresos - gastos;
+
+
+
+
+
+document.getElementById("mostrarIngresos").innerHTML =
+
+"$ " + ingresos.toFixed(2);
+
+
+
+
+document.getElementById("mostrarGastos").innerHTML =
+
+"$ " + gastos.toFixed(2);
+
+
+
+
+document.getElementById("mostrarDisponible").innerHTML =
+
+"$ " + disponible.toFixed(2);
+
+
+
+
+
+
+
+if(disponible > 0){
+
+
+document.getElementById("resultado").innerHTML =
+
+"Tu presupuesto disponible es: $ "
++ disponible.toFixed(2)
++
+"<br><br>✅ Buen manejo financiero";
+
+
+}
+
+
+
+else if(disponible == 0){
+
+
+document.getElementById("resultado").innerHTML =
+
+"Tu presupuesto está equilibrado";
+
+
+}
+
+
+
+else{
+
+
+document.getElementById("resultado").innerHTML =
+
+"⚠ Tienes más gastos que ingresos. Revisa tu presupuesto";
+
+
+}
+
+
+
+
+
+
+// Guardar datos para el Dashboard
+
+
+localStorage.setItem("ingresos", ingresos);
+
+localStorage.setItem("gastos", gastos);
+
+localStorage.setItem("disponible", disponible);
+
+
+
+// ==============================
+// MOSTRAR GRÁFICAS
+// ==============================
+
+document.getElementById("contenedorGraficas").style.display =
+"block";
+
+
+
+// Eliminar gráficas anteriores
+
+if(graficaIngresosGastos){
+
+graficaIngresosGastos.destroy();
+
+}
+
+
+if(graficaDistribucion){
+
+graficaDistribucion.destroy();
+
+}
+
+
+
+// ==============================
+// GRÁFICA DE BARRAS
+// ==============================
+
+let contexto1 =
+document.getElementById("graficaIngresosGastos").getContext("2d");
+
+
+graficaIngresosGastos = new Chart(contexto1, {
+
+type:"bar",
+
+data:{
+
+labels:[
+
+"Ingresos",
+
+"Gastos"
+
+],
+
+datasets:[{
+
+label:"Cantidad ($)",
+
+data:[
+
+ingresos,
+
+gastos
+
+],
+
+backgroundColor:[
+
+"#58D68D",
+
+"#EC7063"
+
+],
+
+borderRadius:15
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+scales:{
+
+y:{
+
+beginAtZero:true,
+
+ticks:{
+
+callback:function(value){
+
+return "$" + value;
+
+}
+
+}
+
+}
+
+},
+
+plugins:{
+
+legend:{
+
+display:false
+
+},
+
+title:{
+
+display:true,
+
+text:"Comparación entre ingresos y gastos",
+
+font:{
+
+size:18
+
+}
+
+}
+
+}
+
+}
+
+});
+
+
+
+// ==============================
+// GRÁFICA DE DONA
+// ==============================
+
+let contexto2 =
+document.getElementById("graficaDistribucion").getContext("2d");
+
+
+
+// Si hay dinero disponible positivo
+
+if(disponible > 0){
+
+graficaDistribucion = new Chart(contexto2, {
+
+type:"doughnut",
+
+data:{
+
+labels:[
+
+"Gastos",
+
+"Dinero disponible"
+
+],
+
+datasets:[{
+
+data:[
+
+gastos,
+
+disponible
+
+],
+
+backgroundColor:[
+
+"#EC7063",
+
+"#58D68D"
+
+],
+
+borderWidth:3,
+
+borderColor:"#FFFFFF"
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+position:"bottom",
+
+labels:{
+
+font:{
+
+size:14
+
+}
+
+}
+
+},
+
+title:{
+
+display:true,
+
+text:"Distribución de tus ingresos",
+
+font:{
+
+size:18
+
+}
+
+}
+
+}
+
+}
+
+});
+
+}
+
+
+
+// Si el presupuesto está equilibrado
+
+else if(disponible == 0){
+
+graficaDistribucion = new Chart(contexto2, {
+
+type:"doughnut",
+
+data:{
+
+labels:[
+
+"Gastos"
+
+],
+
+datasets:[{
+
+data:[
+
+gastos
+
+],
+
+backgroundColor:[
+
+"#EC7063"
+
+],
+
+borderWidth:3,
+
+borderColor:"#FFFFFF"
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+position:"bottom"
+
+},
+
+title:{
+
+display:true,
+
+text:"Todo tu ingreso fue destinado a gastos",
+
+font:{
+
+size:18
+
+}
+
+}
+
+}
+
+}
+
+});
+
+}
+
+
+
+// Si hay déficit
+
+else{
+
+graficaDistribucion = new Chart(contexto2, {
+
+type:"doughnut",
+
+data:{
+
+labels:[
+
+"Gastos",
+
+"Déficit"
+
+],
+
+datasets:[{
+
+data:[
+
+gastos,
+
+Math.abs(disponible)
+
+],
+
+backgroundColor:[
+
+"#EC7063",
+
+"#AF7AC5"
+
+],
+
+borderWidth:3,
+
+borderColor:"#FFFFFF"
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+position:"bottom",
+
+labels:{
+
+font:{
+
+size:14
+
+}
+
+}
+
+},
+
+title:{
+
+display:true,
+
+text:"Situación de tu presupuesto",
+
+font:{
+
+size:18
+
+}
+
+}
+
+}
+
+}
+
+});
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+function eliminarDatos(){
+
+
+
+let confirmar = confirm(
+"¿Deseas eliminar todos los datos?"
+);
+
+
+
+
+if(confirmar){
+
+
+
+document.getElementById("ingresos").value="";
+
+
+document.getElementById("gastos").value="";
+
+
+
+
+
+document.getElementById("mostrarIngresos").innerHTML =
+"$0";
+
+
+
+document.getElementById("mostrarGastos").innerHTML =
+"$0";
+
+
+
+document.getElementById("mostrarDisponible").innerHTML =
+"$0";
+
+
+
+document.getElementById("resultado").innerHTML =
+"Tu resultado aparecerá aquí";
+
+
+
+// Ocultar gráficas
+
+document.getElementById("contenedorGraficas").style.display =
+"none";
+
+
+
+// Destruir gráficas
+
+if(graficaIngresosGastos){
+
+graficaIngresosGastos.destroy();
+
+graficaIngresosGastos=null;
+
+}
+
+
+if(graficaDistribucion){
+
+graficaDistribucion.destroy();
+
+graficaDistribucion=null;
+
+}
+
+
+
+
+localStorage.removeItem("ingresos");
+
+localStorage.removeItem("gastos");
+
+localStorage.removeItem("disponible");
+
+
+
+
+
+alert("Datos eliminados correctamente");
+
+
+
+}
+
+
+
+}
+
+
+
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Presupuesto Mensual | SmartFinance UPTx</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body style="
+background:linear-gradient(135deg,#dff6ff,#f9e7ff);
+font-family:Arial;
+margin:40px;">
+
+
+<center>
+
+
+<div style="
+background:white;
+width:90%;
+padding:40px;
+border-radius:30px;
+box-shadow:0px 0px 25px gray;">
+
+
+<h1 style="
+color:#154360;
+font-size:45px;">
+
+Presupuesto Mensual
+
+</h1>
+
+
+<h2 style="color:#2874A6;">
+
+SmartFinance UPTx
+
+</h2>
+
+
+<img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png"
+width="170">
+
+
+<p style="
+font-size:18px;
+width:80%;
+text-align:justify;">
+
+Organiza tus recursos económicos mediante una planeación mensual de
+ingresos, gastos y ahorro para mantener un mejor control financiero.
+
+</p>
+
+
+<hr width="90%">
+
+
+
+<div style="
+background:#FCF3CF;
+padding:25px;
+border-radius:25px;
+width:85%;">
+
+
+<h2 style="color:#154360;">
+
+Planeación del presupuesto
+
+</h2>
+
+
+
+<table border="1"
+width="95%"
+cellpadding="12">
+
+
+<tr bgcolor="#AED6F1">
+
+<th>
+
+Concepto
+
+</th>
+
+<th>
+
+Cantidad
+
+</th>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Ingresos totales
+
+</td>
+
+<td>
+
+<input id="ingresos"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Alimentación
+
+</td>
+
+<td>
+
+<input id="alimentacion"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Transporte
+
+</td>
+
+<td>
+
+<input id="transporte"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Educación
+
+</td>
+
+<td>
+
+<input id="educacion"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Servicios
+
+</td>
+
+<td>
+
+<input id="servicios"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Entretenimiento
+
+</td>
+
+<td>
+
+<input id="entretenimiento"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Ahorro
+
+</td>
+
+<td>
+
+<input id="ahorro"
+type="number"
+placeholder="$0.00">
+
+</td>
+
+</tr>
+
+
+<tr bgcolor="#D5F5E3">
+
+<td>
+
+<b>
+
+Dinero disponible
+
+</b>
+
+</td>
+
+<td>
+
+<h3 id="disponible">
+
+$0.00
+
+</h3>
+
+</td>
+
+</tr>
+
+
+</table>
+
+
+<br>
+
+
+<button onclick="calcularPresupuesto()" style="
+width:220px;
+height:55px;
+background:#58D68D;
+border:none;
+border-radius:20px;
+font-size:18px;">
+
+Calcular presupuesto
+
+</button>
+
+
+<button onclick="limpiarPresupuesto()" style="
+width:220px;
+height:55px;
+background:#E74C3C;
+color:white;
+border:none;
+border-radius:20px;
+font-size:18px;">
+
+Limpiar datos
+
+</button>
+
+
+</div>
+
+<br><br>
+
+
+
+<div style="
+background:#D6EAF8;
+padding:25px;
+border-radius:25px;
+width:80%;">
+
+
+<h2>
+
+Resumen financiero
+
+</h2>
+
+
+<table border="1"
+width="90%"
+cellpadding="12">
+
+
+<tr bgcolor="#AED6F1">
+
+<th>
+
+Indicador
+
+</th>
+
+<th>
+
+Resultado
+
+</th>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Total ingresos
+
+</td>
+
+<td id="resultadoIngresos">
+
+$0.00
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Total gastos
+
+</td>
+
+<td id="resultadoGastos">
+
+$0.00
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Ahorro mensual
+
+</td>
+
+<td id="resultadoAhorro">
+
+$0.00
+
+</td>
+
+</tr>
+
+
+<tr bgcolor="#D5F5E3">
+
+<td>
+
+<b>
+
+Dinero disponible
+
+</b>
+
+</td>
+
+<td id="resultadoDisponible">
+
+$0.00
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>
+
+Estado financiero
+
+</td>
+
+<td id="estado">
+
+Sin calcular
+
+</td>
+
+</tr>
+
+
+</table>
+
+
+</div>
+
+
+
+<!-- GRÁFICAS -->
+
+<div id="contenedorGraficas" style="
+display:none;
+margin-top:35px;
+width:85%;">
+
+<h2 style="
+color:#154360;
+font-size:30px;">
+
+Resultados gráficos
+
+</h2>
+
+
+<p style="
+font-size:17px;
+color:#555;">
+
+Visualiza de manera sencilla cómo se distribuye tu presupuesto mensual.
+
+</p>
+
+
+
+<!-- GRÁFICA 1 -->
+
+<div style="
+background:#F8F9F9;
+padding:25px;
+border-radius:25px;
+margin-bottom:30px;
+box-shadow:0px 5px 15px #D5D8DC;">
+
+<h3 style="color:#2874A6;">
+
+Distribución de gastos
+
+</h3>
+
+<div style="
+width:100%;
+max-width:650px;
+margin:auto;">
+
+<canvas id="graficaGastos"></canvas>
+
+</div>
+
+</div>
+
+
+
+<!-- GRÁFICA 2 -->
+
+<div style="
+background:#F8F9F9;
+padding:25px;
+border-radius:25px;
+box-shadow:0px 5px 15px #D5D8DC;">
+
+<h3 style="color:#2874A6;">
+
+Ingresos, gastos y ahorro
+
+</h3>
+
+<div style="
+width:100%;
+max-width:750px;
+margin:auto;">
+
+<canvas id="graficaResumen"></canvas>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+<br><br>
+
+
+
+<div style="
+background:#D5F5E3;
+padding:25px;
+border-radius:25px;
+width:80%;">
+
+
+<h2>
+
+Importancia del presupuesto
+
+</h2>
+
+
+<p style="
+font-size:18px;
+text-align:justify;">
+
+El presupuesto permite conocer cuánto dinero entra, cuánto se utiliza
+y cuánto puede destinarse al ahorro. Ayuda a organizar los recursos y
+tomar mejores decisiones financieras.
+
+</p>
+
+
+</div>
+
+
+
+<br><br>
+
+
+
+<a href="dashboard.html">
+
+<button style="
+width:230px;
+height:60px;
+background:#58D68D;
+border:none;
+border-radius:20px;
+font-size:18px;">
+
+Ver Dashboard
+
+</button>
+
+</a>
+
+
+
+<a href="ahorro.html">
+
+<button style="
+width:230px;
+height:60px;
+background:#F5B041;
+border:none;
+border-radius:20px;
+font-size:18px;">
+
+Regresar a ahorro
+
+</button>
+
+</a>
+
+
+
+<a href="index.html">
+
+<button style="
+width:230px;
+height:60px;
+background:#5DADE2;
+color:white;
+border:none;
+border-radius:20px;
+font-size:18px;">
+
+Inicio
+
+</button>
+
+</a>
+
+
+
+<hr width="90%">
+
+
+
+<h3>
+
+SMARTFINANCE UPTx
+
+</h3>
+
+
+<h4>
+
+Sistema de Control de Gastos Personales
+
+<br>
+
+Ingeniería Financiera
+
+<br>
+
+Universidad Politécnica de Tlaxcala
+
+</h4>
+
+
+
+</div>
+
+
+</center>
+
+
+
+<script>
+
+
+// Variables para las gráficas
+
+let graficaGastos = null;
+
+let graficaResumen = null;
+
+
+
+function calcularPresupuesto(){
+
+
+let ingresos =
+Number(document.getElementById("ingresos").value) || 0;
+
+
+let alimentacion =
+Number(document.getElementById("alimentacion").value) || 0;
+
+
+let transporte =
+Number(document.getElementById("transporte").value) || 0;
+
+
+let educacion =
+Number(document.getElementById("educacion").value) || 0;
+
+
+let servicios =
+Number(document.getElementById("servicios").value) || 0;
+
+
+let entretenimiento =
+Number(document.getElementById("entretenimiento").value) || 0;
+
+
+let ahorro =
+Number(document.getElementById("ahorro").value) || 0;
+
+
+
+let gastos =
+alimentacion +
+transporte +
+educacion +
+servicios +
+entretenimiento;
+
+
+
+let disponible =
+ingresos - gastos - ahorro;
+
+
+
+// Mostrar resultados
+
+document.getElementById("resultadoIngresos").innerHTML =
+"$" + ingresos.toFixed(2);
+
+
+document.getElementById("resultadoGastos").innerHTML =
+"$" + gastos.toFixed(2);
+
+
+document.getElementById("resultadoAhorro").innerHTML =
+"$" + ahorro.toFixed(2);
+
+
+document.getElementById("disponible").innerHTML =
+"$" + disponible.toFixed(2);
+
+
+document.getElementById("resultadoDisponible").innerHTML =
+"$" + disponible.toFixed(2);
+
+
+
+// Estado financiero
+
+let estado="";
+
+
+if(disponible > 0){
+
+estado="🟢 Finanzas saludables";
+
+}
+
+else if(disponible == 0){
+
+estado="🟡 Presupuesto equilibrado";
+
+}
+
+else{
+
+estado="🔴 Gastos mayores a ingresos";
+
+}
+
+
+document.getElementById("estado").innerHTML =
+estado;
+
+
+
+// Guardar información para Dashboard
+
+localStorage.setItem("presupuestoIngresos",ingresos);
+
+localStorage.setItem("presupuestoGastos",gastos);
+
+localStorage.setItem("presupuestoAhorro",ahorro);
+
+localStorage.setItem("presupuestoDisponible",disponible);
+
+
+
+// MOSTRAR GRÁFICAS
+
+document.getElementById("contenedorGraficas").style.display = "block";
+
+
+
+// Destruir gráficas anteriores
+
+if(graficaGastos){
+
+graficaGastos.destroy();
+
+}
+
+
+if(graficaResumen){
+
+graficaResumen.destroy();
+
+}
+
+
+
+// GRÁFICA DE GASTOS
+
+let contextoGastos =
+document.getElementById("graficaGastos").getContext("2d");
+
+
+graficaGastos = new Chart(contextoGastos, {
+
+type:"doughnut",
+
+data:{
+
+labels:[
+"Alimentación",
+"Transporte",
+"Educación",
+"Servicios",
+"Entretenimiento"
+],
+
+datasets:[{
+
+data:[
+alimentacion,
+transporte,
+educacion,
+servicios,
+entretenimiento
+],
+
+backgroundColor:[
+"#85C1E9",
+"#A569BD",
+"#F5B041",
+"#58D68D",
+"#EC7063"
+],
+
+borderWidth:3,
+
+borderColor:"#FFFFFF"
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{
+
+position:"bottom",
+
+labels:{
+
+font:{
+
+size:14
+
+}
+
+}
+
+},
+
+title:{
+
+display:true,
+
+text:"Distribución de tus gastos mensuales",
+
+font:{
+
+size:18
+
+}
+
+}
+
+}
+
+}
+
+});
+
+
+
+// GRÁFICA DE INGRESOS, GASTOS Y AHORRO
+
+let contextoResumen =
+document.getElementById("graficaResumen").getContext("2d");
+
+
+graficaResumen = new Chart(contextoResumen, {
+
+type:"bar",
+
+data:{
+
+labels:[
+"Ingresos",
+"Gastos",
+"Ahorro",
+"Disponible"
+],
+
+datasets:[{
+
+label:"Cantidad ($)",
+
+data:[
+ingresos,
+gastos,
+ahorro,
+disponible
+],
+
+backgroundColor:[
+"#5DADE2",
+"#EC7063",
+"#58D68D",
+"#AF7AC5"
+],
+
+borderRadius:15
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+scales:{
+
+y:{
+
+beginAtZero:true,
+
+ticks:{
+
+callback:function(value){
+
+return "$" + value;
+
+}
+
+}
+
+}
+
+},
+
+plugins:{
+
+legend:{
+
+display:false
+
+},
+
+title:{
+
+display:true,
+
+text:"Comparación de resultados financieros",
+
+font:{
+
+size:18
+
+}
+
+}
+
+}
+
+}
+
+});
+
+
+}
+
+
+
+// LIMPIAR PRESUPUESTO
+
+function limpiarPresupuesto(){
+
+
+document.getElementById("ingresos").value="";
+
+document.getElementById("alimentacion").value="";
+
+document.getElementById("transporte").value="";
+
+document.getElementById("educacion").value="";
+
+document.getElementById("servicios").value="";
+
+document.getElementById("entretenimiento").value="";
+
+document.getElementById("ahorro").value="";
+
+
+
+document.getElementById("resultadoIngresos").innerHTML="$0.00";
+
+document.getElementById("resultadoGastos").innerHTML="$0.00";
+
+document.getElementById("resultadoAhorro").innerHTML="$0.00";
+
+document.getElementById("disponible").innerHTML="$0.00";
+
+document.getElementById("resultadoDisponible").innerHTML="$0.00";
+
+document.getElementById("estado").innerHTML="Sin calcular";
+
+
+
+// Ocultar gráficas
+
+document.getElementById("contenedorGraficas").style.display="none";
+
+
+
+// Eliminar gráficas
+
+if(graficaGastos){
+
+graficaGastos.destroy();
+
+graficaGastos=null;
+
+}
+
+
+if(graficaResumen){
+
+graficaResumen.destroy();
+
+graficaResumen=null;
+
+}
+
+
+
+// Limpiar localStorage
+
+localStorage.removeItem("presupuestoIngresos");
+
+localStorage.removeItem("presupuestoGastos");
+
+localStorage.removeItem("presupuestoAhorro");
+
+localStorage.removeItem("presupuestoDisponible");
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>

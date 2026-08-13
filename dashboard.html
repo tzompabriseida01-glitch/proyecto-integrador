@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Financiero | SmartFinance UPTx</title>
+
+</head>
+
+
+<body style="
+background:linear-gradient(135deg,#dff6ff,#f9e7ff);
+font-family:Arial;
+margin:40px;">
+
+
+<center>
+
+
+<div style="
+background:white;
+width:90%;
+padding:40px;
+border-radius:30px;
+box-shadow:0px 0px 25px gray;">
+
+
+
+<h1 style="
+color:#154360;
+font-size:45px;">
+
+Dashboard Financiero
+
+</h1>
+
+
+
+<h2 style="color:#2874A6;">
+
+SmartFinance UPTx
+
+</h2>
+
+
+
+
+<img src="https://cdn-icons-png.flaticon.com/512/1828/1828911.png"
+width="170">
+
+
+
+
+
+<p style="
+font-size:18px;
+width:80%;
+text-align:justify;">
+
+
+Visualiza de manera organizada tu situación financiera mediante los
+resultados obtenidos de ingresos, gastos, ahorro y presupuesto mensual.
+
+
+</p>
+
+
+
+<hr width="90%">
+
+
+
+
+
+
+<!-- ACCESOS RAPIDOS -->
+
+
+<h2 style="color:#154360;">
+
+Accesos rápidos
+
+</h2>
+
+
+
+
+
+<table cellpadding="20">
+
+
+<tr>
+
+
+<td>
+
+<a href="ingresos.html">
+
+<button style="
+width:220px;
+height:80px;
+background:#58D68D;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+💰
+<br>
+Ingresos
+
+</button>
+
+</a>
+
+</td>
+
+
+
+
+<td>
+
+<a href="gastos.html">
+
+<button style="
+width:220px;
+height:80px;
+background:#F1948A;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+💸
+<br>
+Gastos
+
+</button>
+
+</a>
+
+</td>
+
+
+
+
+
+<td>
+
+<a href="ahorro.html">
+
+<button style="
+width:220px;
+height:80px;
+background:#5DADE2;
+color:white;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+🏦
+<br>
+Ahorro
+
+</button>
+
+</a>
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+
+<td>
+
+<a href="presupuesto.html">
+
+<button style="
+width:220px;
+height:80px;
+background:#F5B041;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+📅
+<br>
+Presupuesto
+
+</button>
+
+</a>
+
+</td>
+
+
+
+
+<td>
+
+<a href="consejos.html">
+
+<button style="
+width:220px;
+height:80px;
+background:#AF7AC5;
+color:white;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+🎯
+<br>
+Consejos
+
+</button>
+
+</a>
+
+</td>
+
+
+
+
+<td>
+
+<a href="encuesta.html">
+
+<button style="
+width:220px;
+height:80px;
+background:#48C9B0;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+📝
+<br>
+Encuesta
+
+</button>
+
+</a>
+
+</td>
+
+
+
+</tr>
+
+
+</table>
+
+
+
+
+
+
+
+
+<br><br>
+
+
+
+
+
+
+
+<!-- RESULTADOS AUTOMATICOS -->
+
+
+<h2 style="color:#154360;">
+
+Resultados financieros
+
+</h2>
+
+
+
+
+
+<table cellpadding="20">
+
+
+<tr>
+
+
+
+
+<td>
+
+<div style="
+background:#D5F5E3;
+width:220px;
+padding:25px;
+border-radius:25px;
+box-shadow:0px 5px 15px gray;">
+
+
+<h2>
+
+Ingresos
+
+</h2>
+
+
+<h2 id="mostrarIngresos">
+
+$0.00
+
+</h2>
+
+
+</div>
+
+</td>
+
+
+
+
+
+
+<td>
+
+
+<div style="
+background:#FADBD8;
+width:220px;
+padding:25px;
+border-radius:25px;
+box-shadow:0px 5px 15px gray;">
+
+
+<h2>
+
+Gastos
+
+</h2>
+
+
+<h2 id="mostrarGastos">
+
+$0.00
+
+</h2>
+
+
+</div>
+
+
+</td>
+
+
+
+
+
+
+
+<td>
+
+
+<div style="
+background:#D6EAF8;
+width:220px;
+padding:25px;
+border-radius:25px;
+box-shadow:0px 5px 15px gray;">
+
+
+<h2>
+
+Ahorro
+
+</h2>
+
+
+<h2 id="mostrarAhorro">
+
+$0.00
+
+</h2>
+
+
+</div>
+
+
+</td>
+
+
+
+
+
+</tr>
+
+
+</table>
+<br><br>
+
+
+
+
+
+<!-- RESUMEN FINANCIERO -->
+
+
+<div style="
+background:#EBDEF0;
+padding:25px;
+border-radius:25px;
+width:80%;">
+
+
+
+<h2>
+
+Resumen financiero
+
+</h2>
+
+
+
+
+
+<table border="1" width="90%" cellpadding="12">
+
+
+
+<tr bgcolor="#AED6F1">
+
+
+<th>
+
+Indicador
+
+</th>
+
+
+<th>
+
+Resultado
+
+</th>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+
+Ingreso mensual
+
+</td>
+
+
+<td id="tablaIngresos">
+
+$0.00
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+
+Gasto mensual
+
+</td>
+
+
+<td id="tablaGastos">
+
+$0.00
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+
+Ahorro destinado
+
+</td>
+
+
+<td id="tablaAhorro">
+
+$0.00
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>
+
+Dinero disponible
+
+</td>
+
+
+<td id="tablaDisponible">
+
+$0.00
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr bgcolor="#D5F5E3">
+
+
+<td>
+
+Estado financiero
+
+</td>
+
+
+<td id="tablaEstado">
+
+Sin datos
+
+</td>
+
+
+</tr>
+
+
+
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+
+
+<br><br>
+
+
+
+
+
+
+
+<!-- BOTON LIMPIAR DATOS -->
+
+
+<button onclick="limpiarDatos()" style="
+width:230px;
+height:60px;
+background:#E74C3C;
+color:white;
+border:none;
+border-radius:20px;
+font-size:18px;
+box-shadow:0px 5px 10px gray;">
+
+
+🗑 Limpiar datos
+
+
+</button>
+
+
+
+
+
+
+<br><br>
+
+
+
+
+
+
+
+<div style="
+background:#FCF3CF;
+padding:25px;
+border-radius:25px;
+width:75%;">
+
+
+
+<h2>
+
+Recomendación financiera
+
+</h2>
+
+
+
+<p style="font-size:18px;">
+
+
+Antes de gastar analiza si esa decisión ayuda a cumplir tus objetivos
+financieros.
+
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<br><br>
+
+
+
+
+
+
+
+<a href="index.html">
+
+
+<button style="
+width:230px;
+height:60px;
+background:#5DADE2;
+color:white;
+border:none;
+border-radius:20px;
+font-size:18px;">
+
+
+Inicio
+
+
+</button>
+
+
+</a>
+
+
+
+
+
+
+
+
+
+<hr width="90%">
+
+
+
+
+
+
+<h3>
+
+SMARTFINANCE UPTx
+
+</h3>
+
+
+
+<h4>
+
+Sistema de Control de Gastos Personales
+
+<br>
+
+Ingeniería Financiera
+
+<br>
+
+Universidad Politécnica de Tlaxcala
+
+</h4>
+
+
+
+
+
+
+</div>
+
+
+</center>
+
+
+
+
+
+
+
+
+<script>
+
+
+// CARGAR DATOS AUTOMATICAMENTE AL ABRIR DASHBOARD
+
+
+window.onload = function(){
+
+
+
+let ingresos = Number(localStorage.getItem("ingresos")) || 0;
+
+
+let gastos = Number(localStorage.getItem("gastos")) || 0;
+
+
+let ahorro = Number(localStorage.getItem("ahorro")) || 0;
+
+
+
+
+// Calcular disponible
+
+
+let disponible = ingresos - gastos - ahorro;
+
+
+
+
+
+// Mostrar tarjetas
+
+
+document.getElementById("mostrarIngresos").innerHTML =
+"$" + ingresos.toFixed(2);
+
+
+
+document.getElementById("mostrarGastos").innerHTML =
+"$" + gastos.toFixed(2);
+
+
+
+document.getElementById("mostrarAhorro").innerHTML =
+"$" + ahorro.toFixed(2);
+
+
+
+
+
+
+
+// Mostrar tabla resumen
+
+
+document.getElementById("tablaIngresos").innerHTML =
+"$" + ingresos.toFixed(2);
+
+
+
+document.getElementById("tablaGastos").innerHTML =
+"$" + gastos.toFixed(2);
+
+
+
+document.getElementById("tablaAhorro").innerHTML =
+"$" + ahorro.toFixed(2);
+
+
+
+document.getElementById("tablaDisponible").innerHTML =
+"$" + disponible.toFixed(2);
+
+
+
+
+
+
+
+// Estado financiero
+
+
+let estado;
+
+
+
+if(ingresos==0 && gastos==0 && ahorro==0){
+
+
+estado="Sin datos";
+
+
+}
+
+else if(disponible>0){
+
+
+estado="🟢 Finanzas saludables";
+
+
+}
+
+else if(disponible==0){
+
+
+estado="🟡 Presupuesto equilibrado";
+
+
+}
+
+else{
+
+
+estado="🔴 Gastos mayores a ingresos";
+
+
+}
+
+
+
+
+document.getElementById("tablaEstado").innerHTML =
+estado;
+
+
+
+}
+
+
+
+
+
+
+
+// LIMPIAR INFORMACION
+
+
+function limpiarDatos(){
+
+
+localStorage.clear();
+
+
+
+document.getElementById("mostrarIngresos").innerHTML="$0.00";
+
+
+document.getElementById("mostrarGastos").innerHTML="$0.00";
+
+
+document.getElementById("mostrarAhorro").innerHTML="$0.00";
+
+
+
+document.getElementById("tablaIngresos").innerHTML="$0.00";
+
+
+document.getElementById("tablaGastos").innerHTML="$0.00";
+
+
+document.getElementById("tablaAhorro").innerHTML="$0.00";
+
+
+document.getElementById("tablaDisponible").innerHTML="$0.00";
+
+
+document.getElementById("tablaEstado").innerHTML="Sin datos";
+
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+</body>
+
+</html>
